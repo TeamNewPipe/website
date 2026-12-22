@@ -6,18 +6,10 @@
  ************ custom header *************
  ***************************************/
 
-.header-wrapper {
+#main-page .header-wrapper {
     color: white;
-}
-
-.header-background {
     background: url('../img/bg_rectangles_full.png') center center;
     background-size: cover;
-    position: fixed;
-    width: 100%;
-    top: 0;
-    left: 0;
-    z-index: -1;
 }
 
 .header-wrapper h3 {
@@ -107,6 +99,10 @@
 }
 
 @media (max-width: 767px) {
+    #main-page .header-wrapper {
+        background-attachment: scroll;
+    }
+
     .header-box-wrapper .pull-left {
         float: none !important;
     }
@@ -127,9 +123,10 @@
 }
 
 @media (min-width: 768px) {
-    .header-background {
-        background-size: cover;
+    #main-page .header-wrapper {
+        background-attachment: fixed;
     }
+
     .header-text {
         margin-bottom: 100px;
         width: auto;
@@ -137,6 +134,24 @@
     .header-wrapper .get-newpipe-wrapper {
         position: absolute;
         bottom: -25px;
+    }
+}
+
+@supports (animation-timeline: scroll()) and (animation-range: 0px 100vh) {
+    @media (min-width: 768px) {
+        #main-page .header-wrapper {
+            background-attachment: scroll;
+            background-position: center top;
+            animation: header-parallax 1s linear both;
+            animation-timeline: scroll(root block);
+            animation-range: 0px 100vh;
+        }
+    }
+
+    @keyframes header-parallax {
+        to {
+            background-position: center 50vh;
+        }
     }
 }
 
