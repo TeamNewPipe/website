@@ -102,3 +102,12 @@ altered_deal:
 android-bot:
   url: android-bot.png
   type: png
+
+40c3:
+  url: 40c3.jpg
+  type: jpg
+  size: 500
+  author: 40C3 design team
+  origin: https://events.ccc.de/congress/2026/infos/styleguide/
+  license: CC0
+  attributeAuthor: true
