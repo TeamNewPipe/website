@@ -175,18 +175,37 @@ main .row [class^="col"] {
     }
 }
 
-#parallax-background {
-    background: url('../img/bg_tiles.jpg') center center;
-    position: fixed;
-    width: 100%;
-    top: 0;
-    left: 0;
-    z-index: -8;
-}
-
 #donate-wrapper {
     z-index: -4;
     position: relative;
+    background: url('../img/bg_tiles.jpg') center center;
+    background-attachment: fixed;
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% exit 150%) {
+    #donate-wrapper {
+        background: none;
+        overflow: clip;
+    }
+
+    #donate-wrapper::before {
+        content: "";
+        position: absolute;
+        inset: -50vh 0;
+        z-index: -1;
+        background: url('../img/bg_tiles.jpg') center center;
+        animation: donate-parallax 1s linear both;
+        animation-timeline: view(block);
+        animation-range: entry 0% exit 150%;
+        height: 200%;
+        margin-top: -50%;
+    }
+
+    @keyframes donate-parallax {
+        to {
+            transform: translateY(calc(50% + 50vh));
+        }
+    }
 }
 
 #donate-wrapper .row > div > * {
