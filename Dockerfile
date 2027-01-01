@@ -1,4 +1,4 @@
-FROM ruby:4.0.10 AS builder
+FROM ruby:4.1.0 AS builder
 
 LABEL org.opencontainers.image.source="https://github.com/TeamNewPipe/website"
 

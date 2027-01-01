@@ -10,12 +10,16 @@ ruby RUBY_VERSION
 
 gem "jekyll", "4.4.1"
 
-# Fix development command "jekyll serve"
-# Can be removed when upgrading to Jekyll 4.3
-gem "webrick", "~> 1.9"
-
 # This is the default theme for new Jekyll sites. You may change this to anything you like.
 gem "minima", "~> 2.5"
+
+# bigdecimal is required by jekyll and is not served as part of ruby anymore.
+gem "bigdecimal", "~> 4.1"
+
+# eventmachine does not have a release that is compatible with Ruby 4.1 yet,
+# so we use the latest commit from the master branch. The last release is from 2018...
+gem "eventmachine", git: "https://github.com/eventmachine/eventmachine.git", ref: "e4f55083c576148e97c50cfdb6714b32eff224f6"
+
 
 # If you want to use GitHub Pages, remove the "gem "jekyll"" above and
 # uncomment the line below. To upgrade, run `bundle update github-pages`.
